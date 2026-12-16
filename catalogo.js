@@ -6,6 +6,7 @@ window.CATALOGO = {
     nome: "Tuane",
     slogan: "Sofisticação moderna",
     whatsapp: "https://wa.me/message/EVDQXTQI6OVUP1",
+    numero: "",
     instagram: "https://www.instagram.com/lojatuane/",
     endereco: "Feira da Moda, Setor Fundac, Quadra B, Rua 15, Box Rosa de esquina, nº 735, Caruaru",
     horario: "Quinta, sexta e domingos em dezembro",
