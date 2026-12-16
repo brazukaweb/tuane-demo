@@ -27,6 +27,7 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
 #login .cartao{width:min(380px,100%);text-align:center}
 #login h1{font-size:2rem;margin-bottom:4px}
 #login p{color:var(--ink2);margin-bottom:20px;font-size:.92rem}
+.mascara{-webkit-text-security:disc;text-security:disc}.mascara.ver{-webkit-text-security:none;text-security:none}
 .senha{position:relative}.senha input{padding-right:48px}
 .olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;cursor:pointer;color:var(--ink2);display:grid;place-items:center;border-radius:50%}
 .olho:hover{color:var(--ink)}.olho svg{width:22px;height:22px}
@@ -78,7 +79,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     <h1>Área do administrador</h1>
     <p>Digite a senha para organizar seu catálogo.</p>
     <form id="fLogin">
-      <div class="campo senha"><input type="password" id="senha" placeholder="Senha" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Senha"><button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
+      <div class="campo senha"><input type="text" id="senha" class="mascara" name="campo-livre-1" placeholder="Senha" autocomplete="off" data-lpignore="true" data-1p-ignore autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Senha"><button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
       <div id="erroLogin" role="alert"></div>
       <button class="btn" style="width:100%">Entrar</button>
     </form>
@@ -129,7 +130,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     <div class="sec">
       <h2>Segurança</h2>
       <div class="cartao">
-        <div style="display:flex;gap:8px"><div class="senha" style="flex:1"><input type="password" id="novaSenha" placeholder="Nova senha (mínimo 6 caracteres)" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nova senha"><button type="button" class="olho" data-alvo="novaSenha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div><button class="btn s" id="trocaSenha">Trocar senha</button></div>
+        <div style="display:flex;gap:8px"><div class="senha" style="flex:1"><input type="text" id="novaSenha" class="mascara" name="campo-livre-2" autocomplete="off" data-lpignore="true" data-1p-ignore placeholder="Nova senha (mínimo 6 caracteres)" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nova senha"><button type="button" class="olho" data-alvo="novaSenha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div><button class="btn s" id="trocaSenha">Trocar senha</button></div>
         <p style="margin-top:14px;font-size:.85rem;color:var(--ink2)">Desfazer tudo e voltar ao catálogo original: <button class="btn p s" id="reset" style="margin-left:6px">Restaurar</button></p>
       </div>
     </div>
@@ -187,7 +188,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
   function senha(){try{return localStorage.getItem(KS)||SENHA_PADRAO}catch(e){return SENHA_PADRAO}}
   function moeda(v){return (v===null||v===''||isNaN(v))?'Consulte o valor':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 
-  document.addEventListener('click',function(e){var b=e.target.closest('.olho');if(!b)return;var i=$(b.dataset.alvo),ver=i.type==='password';i.type=ver?'text':'password';
+  document.addEventListener('click',function(e){var b=e.target.closest('.olho');if(!b)return;var i=$(b.dataset.alvo),ver=!i.classList.contains('ver');i.classList.toggle('ver',ver);
     b.querySelector('.risco').style.display=ver?'block':'none';b.setAttribute('aria-label',ver?'Esconder senha':'Mostrar senha');b.title=ver?'Esconder senha':'Mostrar senha';i.focus()});
   /* login (barreira discreta; a segurança de verdade vem quando o catálogo ficar num servidor) */
   function entrar(){$('login').style.display='none';$('painel').style.display='block';D=carregar();desenhar()}
