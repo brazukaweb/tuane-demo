@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Catálogo da Tuane, loja de roupas em Caruaru. Atacado e varejo.">
 <meta name="theme-color" content="#FDF4F1">
+<script>if(matchMedia("(max-width:820px),(pointer:coarse)").matches)document.documentElement.classList.add("leve")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -215,6 +216,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 }
 /* celular e telas de toque: tira o reflexo (pesado) */
 @media(max-width:820px),(pointer:coarse){.anel .it{-webkit-box-reflect:none}}
+/* ===== modo leve (celular / toque): corta o que pesa na rolagem ===== */
+html.leve header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+html.leve section{content-visibility:visible}
+html.leve [data-r=blur]{filter:none}
+html.leve .grade{perspective:none}
+html.leve .card{transform:translateY(34px)}
+html.leve .card.vis{transform:none}
+html.leve .card .tilt{transform-style:flat;will-change:auto}
+html.leve .card .info,html.leve .tag{transform:none}
+html.leve .card .foto{box-shadow:0 14px 22px -16px rgba(60,30,20,.45);animation:none}
+html.leve .card .foto img{filter:none;transform:scale(1.12)}
+html.leve .card.vis .foto img.ok{transform:none}
+html.leve .moldura{box-shadow:0 24px 40px -24px rgba(60,30,20,.5)}
+html.leve .moldura img{transform:none;transition:opacity .9s}
+html.leve .vitrine{will-change:auto}
+html.leve .vitrine::before{display:none}
+html.leve .aro{box-shadow:none}
+html.leve .mini{box-shadow:0 14px 24px -14px rgba(60,30,20,.5)}
+html.leve .selo{box-shadow:none}
+html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .card,.surge,[data-r],.anel{opacity:1;transform:none;filter:none;scale:1}.w>span{transform:none}
@@ -335,12 +356,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   /* abre quando passou o tempo mínimo E a primeira foto do topo já chegou (ou depois de 3,2 s de qualquer jeito) */
   var iv=setInterval(function(){var t=Date.now()-t0;if((t>=1700&&window.__heroOk)||t>=3200){clearInterval(iv);abrir()}},100);
   window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});
+  veu.addEventListener('transitionend',function(){if(document.body.classList.contains('pronto'))veu.style.display='none'});
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
     var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(h))return;
     e.preventDefault();
-    veu.style.transition='none';veu.style.transform='translateY(100%)';void veu.offsetHeight;
+    veu.style.display='';veu.style.transition='none';veu.style.transform='translateY(100%)';void veu.offsetHeight;
     veu.style.transition='';veu.style.pointerEvents='auto';veu.style.transform='translateY(0)';
     document.body.classList.remove('pronto');
     setTimeout(function(){location.href=h},900);
@@ -359,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   var esc=function(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML};
   var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var temIO='IntersectionObserver' in window;
-  var heroFora=false,noAr=false;
+  var heroFora=false,noAr=false,leve=document.documentElement.classList.contains('leve'),quadro=0,maxS=0;
 
   /* ===== entradas ao rolar ===== */
   var ioR=temIO?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
@@ -418,12 +440,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     if(anelCarregado)carregarAnel();
   }
   function pintarAnel(){
-    if(rot===ultimoRot)return;ultimoRot=rot;
+    if(rot===ultimoRot)return;ultimoRot=rot;quadro++;var vezOp=!leve||quadro%4===0;
     itens.forEach(function(d){
       var a=+d.dataset.a,R=+d.dataset.R;
       d.style.transform='rotateY('+(a+rot).toFixed(2)+'deg) translateZ('+R+'px)';
       var f=(Math.cos((a+rot)*Math.PI/180)+1)/2,o=+(.28+.72*f).toFixed(2);
-      if(Math.abs(o-d._o)>.01){d._o=o;d.style.opacity=o}
+      if(vezOp&&Math.abs(o-d._o)>.01){d._o=o;d.style.opacity=o}
     });
   }
   /* arrastar: sensibilidade baixa, sem somar duas vezes, inércia curta */
@@ -458,7 +480,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     new IntersectionObserver(function(es){if(es[0].isIntersecting&&!anelCarregado)carregarAnel()},{rootMargin:'900px 0px'}).observe($('destaques'));
   }else{noAr=true;anel.classList.add('in');carregarAnel()}
   function laco(t){
-    if(!heroFora){
+    if(!heroFora&&!leve){
       if(!mouse){tx=Math.sin(t/2300)*8;ty=Math.cos(t/2700)*4}
       vx+=(tx-vx)*.06;vy+=(ty-vy)*.06;
       V.style.transform='rotateY('+vx.toFixed(2)+'deg) rotateX('+vy.toFixed(2)+'deg)';
@@ -468,18 +490,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   }
   montarAnel();pintarAnel();
   if(!calmo)requestAnimationFrame(laco);else{anel.classList.add('in');carregarAnel()}
-  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){montarAnel();pintarAnel()},250)});
+  addEventListener('load',function(){maxS=0});
+  var rz;addEventListener('resize',function(){maxS=0;clearTimeout(rz);rz=setTimeout(function(){montarAnel();pintarAnel()},250)});
 
   /* ===== rolagem: barra de progresso, topo que some, paralaxe, menu ativo ===== */
   var prog=$('progresso'),head=$('topo-barra'),txt=$('heroTxt'),pal=$('palco'),lastY=0,tick=false;
   function aoRolar(){
-    tick=false;var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    tick=false;var y=scrollY,max=maxS||(maxS=document.documentElement.scrollHeight-innerHeight);
     prog.style.transform='scaleX('+(max>0?Math.min(1,y/max).toFixed(4):0)+')';
     if(!document.body.classList.contains('menu-aberto')){
       if(y>140&&y>lastY+6)head.classList.add('esconde');else if(y<lastY-6||y<140)head.classList.remove('esconde');
     }
     lastY=y;
-    if(!calmo&&y<1100){txt.style.transform='translate3d(0,'+(y*.1).toFixed(1)+'px,0)';pal.style.transform='translate3d(0,'+(-y*.05).toFixed(1)+'px,0)'}
+    if(!calmo&&!leve&&y<1100){txt.style.transform='translate3d(0,'+(y*.1).toFixed(1)+'px,0)';pal.style.transform='translate3d(0,'+(-y*.05).toFixed(1)+'px,0)'}
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(aoRolar)}},{passive:true});
   var links={};[].forEach.call(document.querySelectorAll('nav a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a});
