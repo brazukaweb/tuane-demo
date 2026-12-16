@@ -31,7 +31,7 @@ window.CATALOGO = {
             "6",
             "8"
         ],
-        "foto": "img/foto-3.jpg",
+        "foto": "img/foto-3.webp",
         "ativo": true,
         "novo": true
     },
@@ -46,7 +46,7 @@ window.CATALOGO = {
             "6",
             "8"
         ],
-        "foto": "img/foto-4.jpg",
+        "foto": "img/foto-4.webp",
         "ativo": true,
         "novo": true
     },
@@ -61,7 +61,7 @@ window.CATALOGO = {
             "6",
             "8"
         ],
-        "foto": "img/foto-5.jpg",
+        "foto": "img/foto-5.webp",
         "ativo": true,
         "novo": false
     },
@@ -76,7 +76,7 @@ window.CATALOGO = {
             "6",
             "8"
         ],
-        "foto": "img/f09.jpg",
+        "foto": "img/f09.webp",
         "ativo": true,
         "novo": true
     },
@@ -91,7 +91,7 @@ window.CATALOGO = {
             "6",
             "8"
         ],
-        "foto": "img/f11.jpg",
+        "foto": "img/f11.webp",
         "ativo": true,
         "novo": false
     },
@@ -106,7 +106,7 @@ window.CATALOGO = {
             "8",
             "10"
         ],
-        "foto": "img/f12.jpg",
+        "foto": "img/f12.webp",
         "ativo": true,
         "novo": true
     },
@@ -121,7 +121,7 @@ window.CATALOGO = {
             "8",
             "10"
         ],
-        "foto": "img/f14.jpg",
+        "foto": "img/f14.webp",
         "ativo": true,
         "novo": false
     },
@@ -135,7 +135,7 @@ window.CATALOGO = {
             "M",
             "G"
         ],
-        "foto": "img/f06.jpg",
+        "foto": "img/f06.webp",
         "ativo": true,
         "novo": true
     },
@@ -149,7 +149,7 @@ window.CATALOGO = {
             "M",
             "G"
         ],
-        "foto": "img/f08.jpg",
+        "foto": "img/f08.webp",
         "ativo": true,
         "novo": false
     }
