@@ -134,7 +134,7 @@ section{padding:90px 0;content-visibility:auto;contain-intrinsic-size:auto 700px
 .dica{text-align:center;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
 
 /* catálogo */
-.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+.filtros{display:grid;gap:20px;justify-items:center;margin-bottom:46px}.grupo{display:grid;gap:10px;justify-items:center}.grupo small{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2)}.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .filtros button{font:400 .76rem var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:11px 22px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--ink2);cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
 .filtros button:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-2px)}
 .filtros button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -566,11 +566,18 @@ html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
     var r=b.getBoundingClientRect(),o=document.createElement('span');o.className='onda';o.style.left=(e.clientX-r.left)+'px';o.style.top=(e.clientY-r.top)+'px';b.appendChild(o);setTimeout(function(){o.remove()},800);
   },{passive:true});
 
-  /* ===== filtros ===== */
-  var cats=['Todas'].concat(D.categorias.filter(function(c){return ativos.some(function(p){return p.categoria===c})})), atual='Todas';
+  /* ===== filtros: "Para quem" + "Tipo de peça" (combinam entre si) ===== */
+  var pubs=['Todos'].concat((D.publicos||[]).filter(function(c){return ativos.some(function(p){return p.publico===c})})),
+      cats=['Todas'].concat(D.categorias.filter(function(c){return ativos.some(function(p){return p.categoria===c})})), atualP='Todos', atual='Todas';
+  function chips(lista,sel,tipo){return lista.map(function(c){return '<button type="button" class="'+(c===sel?'on':'')+'" data-t="'+tipo+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')}
   function filtros(){
-    $('filtros').innerHTML=cats.map(function(c){return '<button class="'+(c===atual?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-    [].forEach.call($('filtros').children,function(b){b.onclick=function(){if(atual===b.dataset.c)return;atual=b.dataset.c;filtros();grade()}});
+    var h='';
+    if(pubs.length>2)h+='<div class="grupo"><small>Para quem</small><div class="chips">'+chips(pubs,atualP,'p')+'</div></div>';
+    if(cats.length>1)h+='<div class="grupo"><small>Tipo de peça</small><div class="chips">'+chips(cats,atual,'c')+'</div></div>';
+    $('filtros').innerHTML=h;
+    [].forEach.call($('filtros').querySelectorAll('button'),function(b){b.onclick=function(){
+      if(b.dataset.t==='p'){if(atualP===b.dataset.c)return;atualP=b.dataset.c}else{if(atual===b.dataset.c)return;atual=b.dataset.c}
+      filtros();grade()}});
   }
 
   /* cards com inclinação 3D suave + brilho que segue o mouse */
@@ -586,12 +593,12 @@ html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
   var ioC=temIO?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');ioC.unobserve(e.target)}})},{threshold:.1}):null;
 
   function grade(){
-    var lista=ativos.filter(function(p){return atual==='Todas'||p.categoria===atual});
+    var lista=ativos.filter(function(p){return (atual==='Todas'||p.categoria===atual)&&(atualP==='Todos'||p.publico===atualP)});
     $('vazio').hidden=lista.length>0;
     $('grade').innerHTML=lista.map(function(p){
       return '<article class="card'+(p.esgotado?' esg':'')+'" data-id="'+esc(p.id)+'" tabindex="0" role="button" aria-label="Ver '+esc(p.nome)+'"><div class="tilt">'+
         '<div class="foto">'+(p.esgotado?'<span class="tag esg">Esgotado</span>':(p.novo?'<span class="tag">Novo</span>':''))+'<img alt="'+esc(p.nome)+'" decoding="async" data-f="'+esc(p.foto)+'"><span class="brilho"></span></div>'+
-        '<div class="info"><h3>'+esc(p.nome)+'</h3><div class="linha"><span>'+esc(p.categoria)+'</span><span class="preco">'+moeda(p.preco)+'</span></div></div></div></article>';
+        '<div class="info"><h3>'+esc(p.nome)+'</h3><div class="linha"><span>'+esc((p.publico?p.publico+' · ':'')+p.categoria)+'</span><span class="preco">'+moeda(p.preco)+'</span></div></div></div></article>';
     }).join('');
     [].forEach.call($('grade').children,function(c,i){
       c.style.transitionDelay=(i%3*110)+'ms';
@@ -610,7 +617,7 @@ html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
   function abrirProduto(id){
     var p=D.produtos.filter(function(x){return x.id===id})[0];if(!p)return;
     sel={p:p,tam:(p.tamanhos&&p.tamanhos.length===1)?p.tamanhos[0]:'',qtd:1};$('qN').textContent='1';
-    $('mFoto').src=p.foto;$('mFoto').alt=p.nome;$('mCat').textContent=p.categoria;$('mNome').textContent=p.nome;$('mPreco').textContent=moeda(p.preco);
+    $('mFoto').src=p.foto;$('mFoto').alt=p.nome;$('mCat').textContent=(p.publico?p.publico+' · ':'')+p.categoria;$('mNome').textContent=p.nome;$('mPreco').textContent=moeda(p.preco);
     $('mTams').innerHTML=(p.tamanhos||[]).map(function(t){return '<button type="button" class="t'+(t===sel.tam?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')||'<span style="font-size:.9rem;color:var(--ink2)">Tamanho único</span>';
     var m=$('mAdd');m.disabled=!!p.esgotado;m.textContent=p.esgotado?'Esgotado':'Adicionar ao carrinho';
     $('modal').classList.add('on');document.body.style.overflow='hidden';$('fechar').focus();

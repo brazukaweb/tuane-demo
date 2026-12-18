@@ -19,13 +19,15 @@ window.CATALOGO = {
     entregas: "Entregas em Caruaru, Toritama e Santa Cruz",
     atacado: "Atacado e varejo"
   },
-  categorias: ["Vestidos", "Calças", "Conjuntos"],
+  categorias: ["Vestidos", "Calças", "Camisas", "Conjuntos"],
+  publicos: ["Feminino", "Masculino", "Infantil", "Juvenil"],
   produtos: [
     {
         "id": "p1",
         "nome": "Vestido verde com babados",
         "preco": null,
         "categoria": "Vestidos",
+        "publico": "Infantil",
         "tamanhos": [
             "2",
             "4",
@@ -41,6 +43,7 @@ window.CATALOGO = {
         "nome": "Vestido vermelho de festa",
         "preco": null,
         "categoria": "Vestidos",
+        "publico": "Infantil",
         "tamanhos": [
             "2",
             "4",
@@ -56,6 +59,7 @@ window.CATALOGO = {
         "nome": "Vestido amarelo com laços",
         "preco": null,
         "categoria": "Vestidos",
+        "publico": "Infantil",
         "tamanhos": [
             "2",
             "4",
@@ -71,6 +75,7 @@ window.CATALOGO = {
         "nome": "Vestido branco com babado",
         "preco": null,
         "categoria": "Vestidos",
+        "publico": "Infantil",
         "tamanhos": [
             "2",
             "4",
@@ -86,6 +91,7 @@ window.CATALOGO = {
         "nome": "Vestido branco manga curta",
         "preco": null,
         "categoria": "Vestidos",
+        "publico": "Infantil",
         "tamanhos": [
             "2",
             "4",
@@ -101,6 +107,7 @@ window.CATALOGO = {
         "nome": "Calça cargo verde infantil",
         "preco": null,
         "categoria": "Calças",
+        "publico": "Infantil",
         "tamanhos": [
             "4",
             "6",
@@ -116,6 +123,7 @@ window.CATALOGO = {
         "nome": "Calça cargo branca infantil",
         "preco": null,
         "categoria": "Calças",
+        "publico": "Infantil",
         "tamanhos": [
             "4",
             "6",
@@ -131,6 +139,7 @@ window.CATALOGO = {
         "nome": "Calça cargo branca feminina",
         "preco": null,
         "categoria": "Calças",
+        "publico": "Feminino",
         "tamanhos": [
             "P",
             "M",
@@ -145,6 +154,7 @@ window.CATALOGO = {
         "nome": "Calça cargo preta feminina",
         "preco": null,
         "categoria": "Calças",
+        "publico": "Feminino",
         "tamanhos": [
             "P",
             "M",

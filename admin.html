@@ -105,10 +105,16 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     </div>
 
     <div class="sec">
-      <h2>Categorias</h2>
+      <h2>Separação do catálogo</h2>
+      <div class="cartao" style="margin-bottom:14px">
+        <label>Para quem (ex.: Feminino, Masculino, Infantil)</label>
+        <div id="pubs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+        <div style="display:flex;gap:8px"><input id="novoPub" placeholder="Novo grupo (ex.: Bebê)" aria-label="Novo grupo"><button class="btn s" id="addPub" type="button">Adicionar</button></div>
+      </div>
       <div class="cartao">
+        <label>Tipo de peça (ex.: Calças, Camisas, Vestidos)</label>
         <div id="cats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
-        <div style="display:flex;gap:8px"><input id="novaCat" placeholder="Nova categoria (ex.: Blusas)" aria-label="Nova categoria"><button class="btn s" id="addCat">Adicionar</button></div>
+        <div style="display:flex;gap:8px"><input id="novaCat" placeholder="Novo tipo (ex.: Blusas)" aria-label="Novo tipo"><button class="btn s" id="addCat" type="button">Adicionar</button></div>
       </div>
     </div>
 
@@ -146,6 +152,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     <div class="campo"><label for="fPreco">Preço (R$)</label><input id="fPreco" inputmode="decimal" placeholder="Ex.: 89,90 (vazio = Consulte)"></div>
     <div class="campo"><label for="fCat">Categoria</label><select id="fCat"></select></div>
   </div>
+  <div class="campo"><label for="fPub">Para quem (opcional)</label><select id="fPub"></select></div>
   <div class="campo"><label for="fTams">Tamanhos (separe com vírgula)</label><input id="fTams" placeholder="2, 4, 6, 8"></div>
   <div class="chk">
     <label><input type="checkbox" id="fAtivo"> Aparece no site</label>
@@ -181,7 +188,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
   var K='tuane_catalogo_v1', KS='tuane_senha_v1', SENHA_PADRAO='tuane2026', $=function(i){return document.getElementById(i)};
   var D, editId=null, foto=null;
 
-  function carregar(){var o=null;try{var s=localStorage.getItem(K);if(s){o=JSON.parse(s);if(!(o&&o.produtos))o=null}}catch(e){}if(!o)o=JSON.parse(JSON.stringify(window.CATALOGO));if(!o.loja.horarios)o.loja.horarios=JSON.parse(JSON.stringify(window.CATALOGO.loja.horarios||[]));return o}
+  function carregar(){var o=null;try{var s=localStorage.getItem(K);if(s){o=JSON.parse(s);if(!(o&&o.produtos))o=null}}catch(e){}if(!o)o=JSON.parse(JSON.stringify(window.CATALOGO));if(!o.publicos)o.publicos=JSON.parse(JSON.stringify(window.CATALOGO.publicos||[]));if(!o.loja.horarios)o.loja.horarios=JSON.parse(JSON.stringify(window.CATALOGO.loja.horarios||[]));return o}
   function salvar(){try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){aviso('Memória cheia: use fotos menores ou publique e limpe.');return false}}
   function aviso(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.classList.remove('on')},2600)}
   function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
@@ -200,9 +207,10 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
 
   function desenhar(){
     $('lista').innerHTML=D.produtos.map(function(p){
-      return '<div class="item'+(p.ativo===false?' off':'')+'"><img loading="lazy" decoding="async" src="'+esc(p.foto)+'" alt=""><div><b>'+esc(p.nome)+'</b><small>'+esc(p.categoria)+' · '+moeda(p.preco)+(p.ativo===false?' · escondida':'')+(p.esgotado?' · ESGOTADO':'')+'</small></div>'+
+      return '<div class="item'+(p.ativo===false?' off':'')+'"><img loading="lazy" decoding="async" src="'+esc(p.foto)+'" alt=""><div><b>'+esc(p.nome)+'</b><small>'+esc((p.publico?p.publico+' · ':'')+p.categoria)+' · '+moeda(p.preco)+(p.ativo===false?' · escondida':'')+(p.esgotado?' · ESGOTADO':'')+'</small></div>'+
         '<div class="bt"><button class="btn v s" data-a="ed" data-id="'+esc(p.id)+'">Editar</button><button class="btn v s" data-a="esg" data-id="'+esc(p.id)+'">'+(p.esgotado?'Voltou ao estoque':'Esgotou')+'</button><button class="btn v s" data-a="vis" data-id="'+esc(p.id)+'">'+(p.ativo===false?'Mostrar':'Esconder')+'</button><button class="btn p s" data-a="del" data-id="'+esc(p.id)+'">Excluir</button></div></div>';
     }).join('')||'<p style="color:var(--ink2)">Nenhuma peça ainda. Clique em "+ Nova peça".</p>';
+    $('pubs').innerHTML=D.publicos.map(function(c){return '<span style="border:1px solid var(--linha);border-radius:999px;padding:6px 8px 6px 14px;font-size:.9rem">'+esc(c)+' <button data-pub="'+esc(c)+'" aria-label="Remover '+esc(c)+'" style="border:0;background:none;cursor:pointer;font-size:1rem;color:var(--ink2)">✕</button></span>'}).join('')||'<span style="color:var(--ink2);font-size:.9rem">Nenhum grupo ainda.</span>';
     $('cats').innerHTML=D.categorias.map(function(c){return '<span style="border:1px solid var(--linha);border-radius:999px;padding:6px 8px 6px 14px;font-size:.9rem">'+esc(c)+' <button data-cat="'+esc(c)+'" aria-label="Remover '+esc(c)+'" style="border:0;background:none;cursor:pointer;font-size:1rem;color:var(--ink2)">✕</button></span>'}).join('');
     $('lZap').value=D.loja.whatsapp;$('lNum').value=D.loja.numero||'';$('lEnt').value=D.loja.entregas;$('lEnd').value=D.loja.endereco;$('lNota').value=D.loja.horariosNota||'';desenharHoras();
   }
@@ -216,6 +224,10 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
   $('cats').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.cat;
     if(D.produtos.some(function(p){return p.categoria===c})){aviso('Há peças nesta categoria. Mude as peças primeiro.');return}
     D.categorias=D.categorias.filter(function(x){return x!==c});salvar();desenhar()};
+  $('pubs').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.pub;
+    if(D.produtos.some(function(p){return p.publico===c})){aviso('Há peças neste grupo. Mude as peças primeiro.');return}
+    D.publicos=D.publicos.filter(function(x){return x!==c});salvar();desenhar()};
+  $('addPub').onclick=function(){var v=$('novoPub').value.trim();if(!v)return;if(D.publicos.indexOf(v)<0)D.publicos.push(v);$('novoPub').value='';salvar();desenhar()};
   $('addCat').onclick=function(){var v=$('novaCat').value.trim();if(!v)return;if(D.categorias.indexOf(v)<0)D.categorias.push(v);$('novaCat').value='';salvar();desenhar()};
 
   ['lZap','lNum','lEnt','lEnd','lNota'].forEach(function(i){$(i).onchange=function(){D.loja.whatsapp=$('lZap').value.trim();D.loja.numero=$('lNum').value.replace(/\D/g,'');D.loja.entregas=$('lEnt').value.trim();D.loja.endereco=$('lEnd').value.trim();D.loja.horariosNota=$('lNota').value.trim();salvar();aviso('Dados salvos')}});
@@ -232,6 +244,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     $('fTit').textContent=p?'Editar peça':'Nova peça';
     $('fNome').value=p?p.nome:'';$('fPreco').value=(p&&p.preco!=null)?String(p.preco).replace('.',','):'';
     $('fCat').innerHTML=D.categorias.map(function(c){return '<option'+(p&&p.categoria===c?' selected':'')+'>'+esc(c)+'</option>'}).join('');
+    $('fPub').innerHTML='<option value="">— nenhum —</option>'+D.publicos.map(function(c){return '<option'+(p&&p.publico===c?' selected':'')+'>'+esc(c)+'</option>'}).join('');
     $('fTams').value=p?(p.tamanhos||[]).join(', '):'';$('fAtivo').checked=p?p.ativo!==false:true;$('fEsg').checked=p?!!p.esgotado:false;$('fNovo').checked=p?!!p.novo:true;
     $('fFoto').value='';$('prev').hidden=!foto;if(foto)$('prev').src=foto;
     $('fundo').classList.add('on');$('fNome').focus();
@@ -247,7 +260,7 @@ body.pronto #veu{transform:translateY(-100%);pointer-events:none}
     if(!foto){aviso('Escolha uma foto');return}
     var pv=$('fPreco').value.trim().replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.');var preco=pv===''?null:parseFloat(pv);
     if(pv!==''&&(isNaN(preco)||preco<0)){aviso('Preço inválido');return}
-    var o={id:editId||('p'+Date.now()),nome:nome,preco:preco,categoria:$('fCat').value,tamanhos:$('fTams').value.split(',').map(function(t){return t.trim()}).filter(Boolean),foto:foto,ativo:$('fAtivo').checked,esgotado:$('fEsg').checked,novo:$('fNovo').checked};
+    var o={id:editId||('p'+Date.now()),nome:nome,preco:preco,categoria:$('fCat').value,publico:$('fPub').value,tamanhos:$('fTams').value.split(',').map(function(t){return t.trim()}).filter(Boolean),foto:foto,ativo:$('fAtivo').checked,esgotado:$('fEsg').checked,novo:$('fNovo').checked};
     if(editId)D.produtos=D.produtos.map(function(x){return x.id===editId?o:x});else D.produtos.unshift(o);
     if(salvar()){$('fundo').classList.remove('on');desenhar();aviso('Peça salva')}};
 
