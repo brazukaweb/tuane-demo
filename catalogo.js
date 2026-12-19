@@ -2,6 +2,8 @@
    Este arquivo é o "banco de dados" do site público.
    O admin (admin.html) gera uma versão nova deste arquivo no botão "Publicar mudanças". */
 window.CATALOGO = {
+  /* endereço do servidor da loja (Apps Script). Vazio = usa só os dados abaixo. */
+  api: "",
   loja: {
     nome: "Tuane",
     slogan: "Sofisticação moderna",

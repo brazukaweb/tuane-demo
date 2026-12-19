@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Área do administrador | Tuane</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B1B'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%23FDF4F1' font-family='Georgia,serif'%3ET%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FDF4F1;--bg2:#F7E8E3;--ink:#1E1B1B;--ink2:#5d5552;--linha:rgba(30,27,27,.14);--acento:#B98B7A;--ok:#2f7d4f;--erro:#b3261e;--sans:'Jost','Segoe UI',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
@@ -14,265 +15,231 @@ body{background:var(--bg);color:var(--ink);font:300 16px/1.55 var(--sans);-webki
 .wrap{width:min(1000px,100% - 32px);margin-inline:auto}
 h1,h2{font-family:var(--serif);font-weight:500}
 .btn{font:400 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.v{background:transparent;color:var(--ink)}
-.btn.p{background:var(--erro);border-color:var(--erro)}
-.btn.s{padding:8px 16px;font-size:.7rem}
+.btn.v{background:transparent;color:var(--ink)}.btn.p{background:var(--erro);border-color:var(--erro)}.btn.s{padding:8px 16px;font-size:.7rem}
+.btn[disabled]{opacity:.5;cursor:wait}
 input,select{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--linha);border-radius:12px;background:#fff;color:var(--ink)}
 label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:5px}
 .campo{margin-bottom:14px}
 .cartao{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:24px}
-
-/* login */
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}
-#login .cartao{width:min(380px,100%);text-align:center}
-#login h1{font-size:2rem;margin-bottom:4px}
-#login p{color:var(--ink2);margin-bottom:20px;font-size:.92rem}
-.mascara{-webkit-text-security:disc;text-security:disc}.mascara.ver{-webkit-text-security:none;text-security:none}
 .senha{position:relative}.senha input{padding-right:48px}
 .olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;cursor:pointer;color:var(--ink2);display:grid;place-items:center;border-radius:50%}
-.olho:hover{color:var(--ink)}.olho svg{width:22px;height:22px}
-#erroLogin{color:var(--erro);font-size:.85rem;min-height:1.3em;margin:8px 0}
-
-/* painel */
+.olho svg{width:22px;height:22px}
+.tela{min-height:100vh;display:none;place-items:center;padding:20px}
+.tela.on{display:grid}
+.tela .cartao{width:min(400px,100%);text-align:center}
+.tela h1{font-size:2rem;margin-bottom:4px}.tela p.sub{color:var(--ink2);margin-bottom:20px;font-size:.92rem}
+.tela form{text-align:left}
+.erro{color:var(--erro);font-size:.85rem;min-height:1.3em;margin:8px 0}
+.link{background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;margin-top:14px}
 #painel{display:none;padding-bottom:80px}
-.topo{position:sticky;top:0;z-index:10;background:rgba(253,244,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo{position:sticky;top:0;z-index:10;background:rgba(253,244,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap;padding-block:8px}
-.topo h1{font-size:1.5rem}
-.topo .bt{display:flex;gap:8px;flex-wrap:wrap}
-.aviso{background:var(--bg2);border-radius:16px;padding:14px 18px;margin:22px 0;font-size:.9rem;color:var(--ink2)}
-.aviso b{color:var(--ink);font-weight:500}
-.sec{margin-top:30px}
-.sec h2{font-size:1.7rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topo h1{font-size:1.5rem}.topo .bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#estado{font-size:.8rem;color:var(--ink2);min-width:90px;text-align:right}
+#estado.ok{color:var(--ok)}#estado.err{color:var(--erro)}
+.sec{margin-top:30px}.sec h2{font-size:1.7rem;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lista{display:grid;gap:12px}
 .item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:10px 14px}
 .item img{width:72px;height:90px;object-fit:cover;border-radius:12px;background:var(--bg2)}
-.item.off{opacity:.55}
-.item b{font-weight:500}
-.item small{color:var(--ink2);display:block}
+.item.off{opacity:.55}.item b{font-weight:500}.item small{color:var(--ink2);display:block}
 .item .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fundo{position:fixed;inset:0;background:rgba(30,27,27,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
-.fundo.on{display:flex}
-.fundo .cartao{width:min(560px,100%);max-height:92vh;overflow:auto}
+.fundo.on{display:flex}.fundo .cartao{width:min(560px,100%);max-height:92vh;overflow:auto}
 .prev{width:120px;height:150px;border-radius:14px;object-fit:cover;background:var(--bg2);display:block;margin-bottom:10px}
 .chk{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 16px}
-.chk label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);margin:0}
-.chk input{width:auto}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;opacity:0;transition:.4s;z-index:60;font-size:.9rem;pointer-events:none}
+.chk label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink);margin:0}.chk input{width:auto}
+.chip{border:1px solid var(--linha);border-radius:999px;padding:6px 8px 6px 14px;font-size:.9rem}.chip button{border:0;background:none;cursor:pointer;font-size:1rem;color:var(--ink2)}
+.acesso{font-size:.85rem;color:var(--ink2);padding:6px 0;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;gap:10px}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--linha);margin-bottom:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;opacity:0;transition:.4s;z-index:60;font-size:.9rem;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:560px){.item{grid-template-columns:64px 1fr}.item .bt{grid-column:1/-1;justify-content:flex-start}.grid2{grid-template-columns:1fr}}
-/* abertura e troca de página */
-#veu{position:fixed;inset:0;z-index:100;background:#FEF5F4;display:grid;place-items:center;transition:transform .95s cubic-bezier(.77,0,.18,1)}
-#veu img{width:min(560px,82vw);-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 62%,transparent 100%);animation:logoEntra 1.3s cubic-bezier(.2,.7,.2,1) both}
-#veu i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acento);transform-origin:left;transform:scaleX(0);animation:carga 1.5s ease forwards}
-body.pronto #veu{transform:translateY(-100%);pointer-events:none}
-@keyframes logoEntra{from{opacity:0;transform:scale(.93) translateY(10px);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
-@keyframes carga{to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){#veu{display:none}}
 </style>
 </head>
 <body>
-<div id="veu" aria-hidden="true"><img src="img/logo.jpg" alt=""><i></i></div>
 
-<div id="login">
-  <div class="cartao">
-    <h1>Área do administrador</h1>
-    <p>Digite a senha para organizar seu catálogo.</p>
-    <form id="fLogin">
-      <div class="campo senha"><input type="text" id="senha" class="mascara" name="campo-livre-1" placeholder="Senha" autocomplete="off" data-lpignore="true" data-1p-ignore autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Senha"><button type="button" class="olho" data-alvo="senha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
-      <div id="erroLogin" role="alert"></div>
-      <button class="btn" style="width:100%">Entrar</button>
-    </form>
-    <p style="margin-top:18px;font-size:.8rem"><a href="index.html" style="color:var(--ink2)">← Voltar ao site</a></p>
-  </div>
-</div>
+<!-- ENTRAR -->
+<div class="tela on" id="telaLogin"><div class="cartao">
+  <h1>Área do administrador</h1><p class="sub">Digite a senha para organizar o catálogo.</p>
+  <form id="fLogin">
+    <div class="campo senha"><input type="password" id="lgSenha" placeholder="Senha" autocomplete="current-password" aria-label="Senha"><button type="button" class="olho" data-alvo="lgSenha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
+    <div class="erro" id="erroLogin" role="alert"></div>
+    <button class="btn" style="width:100%" id="btLogin">Entrar</button>
+  </form>
+  <button class="link" id="irPrimeiro" type="button">Primeiro acesso ou esqueci a senha</button>
+  <p style="margin-top:14px;font-size:.8rem"><a href="index.html" style="color:var(--ink2)">← Voltar ao site</a></p>
+</div></div>
 
+<!-- PRIMEIRO ACESSO / NOVA SENHA -->
+<div class="tela" id="telaPrimeiro"><div class="cartao">
+  <h1>Criar senha</h1><p class="sub">Digite o código de acesso e escolha a senha do painel.</p>
+  <form id="fPrimeiro">
+    <div class="campo"><label for="pmCodigo">Código</label><input id="pmCodigo" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2PQX9" aria-label="Código"></div>
+    <div class="campo senha"><label for="pmSenha">Nova senha (10 ou mais, com letras e números)</label><input type="password" id="pmSenha" autocomplete="new-password"><button type="button" class="olho" data-alvo="pmSenha" aria-label="Mostrar senha" style="top:62%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
+    <div class="erro" id="erroPrimeiro" role="alert"></div>
+    <button class="btn" style="width:100%" id="btPrimeiro">Criar senha</button>
+  </form>
+  <button class="link" id="mandarCodigo" type="button">Esqueci a senha: enviar um código novo para o e-mail da loja</button><br>
+  <button class="link" id="voltarLogin" type="button">← Voltar</button>
+</div></div>
+
+<!-- PAINEL -->
 <div id="painel">
   <div class="topo"><div class="wrap">
     <h1>Catálogo Tuane</h1>
-    <div class="bt">
-      <a class="btn v s" href="index.html" target="_blank">Ver site</a>
-      <button class="btn s" id="publicar">Publicar mudanças</button>
-      <button class="btn v s" id="sair">Sair</button>
-    </div>
+    <div class="bt"><span id="estado"></span>
+      <a class="btn v s" href="index.html" target="_blank">Ver site</a><button class="btn v s" id="sair">Sair</button></div>
   </div></div>
-
   <div class="wrap">
+    <div class="sec"><h2>Peças <button class="btn s" id="novo">+ Nova peça</button></h2><div class="lista" id="lista"></div></div>
 
-    <div class="sec">
-      <h2>Peças <button class="btn s" id="novo">+ Nova peça</button></h2>
-      <div class="lista" id="lista"></div>
+    <div class="sec"><h2>Separação do catálogo</h2>
+      <div class="cartao" style="margin-bottom:14px"><label>Para quem (ex.: Feminino, Masculino, Infantil)</label><div id="pubs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+        <div style="display:flex;gap:8px"><input id="novoPub" placeholder="Novo grupo (ex.: Bebê)" aria-label="Novo grupo"><button class="btn s" id="addPub" type="button">Adicionar</button></div></div>
+      <div class="cartao"><label>Tipo de peça (ex.: Calças, Camisas, Vestidos)</label><div id="cats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
+        <div style="display:flex;gap:8px"><input id="novaCat" placeholder="Novo tipo (ex.: Blusas)" aria-label="Novo tipo"><button class="btn s" id="addCat" type="button">Adicionar</button></div></div>
     </div>
 
-    <div class="sec">
-      <h2>Separação do catálogo</h2>
-      <div class="cartao" style="margin-bottom:14px">
-        <label>Para quem (ex.: Feminino, Masculino, Infantil)</label>
-        <div id="pubs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
-        <div style="display:flex;gap:8px"><input id="novoPub" placeholder="Novo grupo (ex.: Bebê)" aria-label="Novo grupo"><button class="btn s" id="addPub" type="button">Adicionar</button></div>
-      </div>
-      <div class="cartao">
-        <label>Tipo de peça (ex.: Calças, Camisas, Vestidos)</label>
-        <div id="cats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
-        <div style="display:flex;gap:8px"><input id="novaCat" placeholder="Novo tipo (ex.: Blusas)" aria-label="Novo tipo"><button class="btn s" id="addCat" type="button">Adicionar</button></div>
-      </div>
-    </div>
+    <div class="sec"><h2>Dados da loja</h2><div class="cartao">
+      <div class="campo"><label for="lNum">Número do WhatsApp para receber os pedidos (com DDD, só números)</label><input id="lNum" inputmode="numeric" placeholder="Ex.: 81999999999"></div>
+      <div class="campo"><label for="lEnt">Entregas</label><input id="lEnt"></div>
+      <div class="campo"><label for="lNota">Aviso dos horários (ex.: "Em dezembro")</label><input id="lNota"></div>
+      <label>Horários de funcionamento (cada dia com a sua hora)</label><div id="horas" style="display:grid;gap:8px;margin-bottom:10px"></div>
+      <button class="btn v s" id="addHora" type="button">+ Adicionar dia</button><div style="height:14px"></div>
+      <div class="campo"><label for="lEnd">Endereço</label><input id="lEnd"></div>
+    </div></div>
 
-    <div class="sec">
-      <h2>Dados da loja</h2>
-      <div class="cartao">
-        <div class="campo"><label for="lZap">Link do WhatsApp</label><input id="lZap"></div>
-        <div class="campo"><label for="lNum">Número do WhatsApp para receber os pedidos (com DDD, só números)</label><input id="lNum" inputmode="numeric" placeholder="Ex.: 81999999999"></div>
-        <div class="campo"><label for="lEnt">Entregas</label><input id="lEnt"></div>
-        <div class="campo"><label for="lNota">Aviso dos horários (ex.: "Em dezembro")</label><input id="lNota"></div>
-        <label>Horários de funcionamento (cada dia com a sua hora)</label>
-        <div id="horas" style="display:grid;gap:8px;margin-bottom:10px"></div>
-        <button class="btn v s" id="addHora" type="button">+ Adicionar dia</button>
-        <div style="height:14px"></div>
-        <div class="campo"><label for="lEnd">Endereço</label><input id="lEnd"></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <h2>Segurança</h2>
-      <div class="cartao">
-        <div style="display:flex;gap:8px"><div class="senha" style="flex:1"><input type="text" id="novaSenha" class="mascara" name="campo-livre-2" autocomplete="off" data-lpignore="true" data-1p-ignore placeholder="Nova senha (mínimo 6 caracteres)" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nova senha"><button type="button" class="olho" data-alvo="novaSenha" aria-label="Mostrar senha" title="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div><button class="btn s" id="trocaSenha">Trocar senha</button></div>
-        <p style="margin-top:14px;font-size:.85rem;color:var(--ink2)">Desfazer tudo e voltar ao catálogo original: <button class="btn p s" id="reset" style="margin-left:6px">Restaurar</button></p>
-      </div>
-    </div>
+    <div class="sec"><h2>Minha conta</h2><div class="cartao">
+      <label>Trocar minha senha</label>
+      <div class="grid2"><div class="campo"><input type="password" id="sAtual" placeholder="Senha atual" autocomplete="current-password" aria-label="Senha atual"></div><div class="campo"><input type="password" id="sNova" placeholder="Senha nova (10+, letras e números)" autocomplete="new-password" aria-label="Senha nova"></div></div>
+      <button class="btn s" id="trocaSenha" type="button">Trocar senha</button>
+      <div id="blocoAcessos" style="margin-top:24px"><label>Últimos acessos</label><div id="acessos"></div></div>
+    </div></div>
   </div>
 </div>
 
+<!-- peça -->
 <div class="fundo" id="fundo"><div class="cartao" role="dialog" aria-modal="true" aria-label="Editar peça">
   <h2 id="fTit" style="font-size:1.8rem;margin-bottom:14px">Nova peça</h2>
   <img class="prev" id="prev" alt="" hidden>
   <div class="campo"><label for="fFoto">Foto</label><input type="file" id="fFoto" accept="image/*"></div>
-  <div class="campo"><label for="fNome">Nome</label><input id="fNome" placeholder="Ex.: Vestido rosa de festa"></div>
-  <div class="grid2">
-    <div class="campo"><label for="fPreco">Preço (R$)</label><input id="fPreco" inputmode="decimal" placeholder="Ex.: 89,90 (vazio = Consulte)"></div>
-    <div class="campo"><label for="fCat">Categoria</label><select id="fCat"></select></div>
-  </div>
+  <div class="campo"><label for="fNome">Nome</label><input id="fNome" maxlength="120" placeholder="Ex.: Vestido rosa de festa"></div>
+  <div class="grid2"><div class="campo"><label for="fPreco">Preço (R$)</label><input id="fPreco" inputmode="decimal" placeholder="Ex.: 89,90 (vazio = Consulte)"></div><div class="campo"><label for="fCat">Tipo de peça</label><select id="fCat"></select></div></div>
   <div class="campo"><label for="fPub">Para quem (opcional)</label><select id="fPub"></select></div>
   <div class="campo"><label for="fTams">Tamanhos (separe com vírgula)</label><input id="fTams" placeholder="2, 4, 6, 8"></div>
-  <div class="chk">
-    <label><input type="checkbox" id="fAtivo"> Aparece no site</label>
-    <label><input type="checkbox" id="fEsg"> Esgotado</label>
-    <label><input type="checkbox" id="fNovo"> Etiqueta "Novo"</label>
-  </div>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn v s" id="fCancel">Cancelar</button><button class="btn s" id="fSalvar">Salvar</button></div>
+  <div class="chk"><label><input type="checkbox" id="fAtivo"> Aparece no site</label><label><input type="checkbox" id="fEsg"> Esgotado</label><label><input type="checkbox" id="fNovo"> Etiqueta "Novo"</label></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn v s" id="fCancel" type="button">Cancelar</button><button class="btn s" id="fSalvar" type="button">Salvar</button></div>
 </div></div>
 <div id="toast" role="status"></div>
 
-<script>
-(function(){
-  var veu=document.getElementById('veu'),t0=Date.now(),ok=false;
-  function abrir(){if(ok)return;ok=true;document.body.classList.add('pronto')}
-  window.addEventListener('load',function(){setTimeout(abrir,Math.max(0,1700-(Date.now()-t0)))});
-  setTimeout(abrir,4000);
-  window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');
-    if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
-    var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(h))return;
-    e.preventDefault();
-    veu.style.transition='none';veu.style.transform='translateY(100%)';void veu.offsetHeight;
-    veu.style.transition='';veu.style.pointerEvents='auto';veu.style.transform='translateY(0)';
-    document.body.classList.remove('pronto');
-    setTimeout(function(){location.href=h},900);
-  });
-})();
-</script>
 <script src="catalogo.js"></script>
 <script>
 (function(){
-  var K='tuane_catalogo_v1', KS='tuane_senha_v1', SENHA_PADRAO='tuane2026', $=function(i){return document.getElementById(i)};
-  var D, editId=null, foto=null;
-
-  function carregar(){var o=null;try{var s=localStorage.getItem(K);if(s){o=JSON.parse(s);if(!(o&&o.produtos))o=null}}catch(e){}if(!o)o=JSON.parse(JSON.stringify(window.CATALOGO));if(!o.publicos)o.publicos=JSON.parse(JSON.stringify(window.CATALOGO.publicos||[]));if(!o.loja.horarios)o.loja.horarios=JSON.parse(JSON.stringify(window.CATALOGO.loja.horarios||[]));return o}
-  function salvar(){try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){aviso('Memória cheia: use fotos menores ou publique e limpe.');return false}}
-  function aviso(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.classList.remove('on')},2600)}
+  var API=(window.CATALOGO||{}).api||'', $=function(i){return document.getElementById(i)};
+  var TK=null, EU=null, D=null, foto=null, fotoNova=null, editId=null, tempo=null;
+  try{TK=sessionStorage.getItem('tuane_tk');EU=sessionStorage.getItem('tuane_eu')}catch(e){}
+  var MSG={login:'Usuário ou senha incorretos.',bloqueado:'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',sessao:'Sua sessão terminou. Entre de novo.',codigo:'Código inválido ou vencido.',senha_curta:'A senha precisa ter 10 ou mais caracteres.',senha_fraca:'Use letras e números na senha.',senha_atual:'A senha atual não confere.',ocupado:'O sistema está ocupado. Tente de novo.',foto_invalida:'Essa foto não pôde ser usada.',preco_invalido:'Preço inválido.',muitos_produtos:'Limite de peças atingido.'};
+  function msg(e){return MSG[e]||'Algo deu errado. Tente de novo.'}
   function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
-  function senha(){try{return localStorage.getItem(KS)||SENHA_PADRAO}catch(e){return SENHA_PADRAO}}
+  function aviso(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.classList.remove('on')},2800)}
   function moeda(v){return (v===null||v===''||isNaN(v))?'Consulte o valor':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+  function chamar(d){
+    if(!API)return Promise.reject(new Error('sem_servidor'));
+    return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');return j})
+  }
+  function tela(n){['telaLogin','telaPrimeiro'].forEach(function(i){$(i).classList.toggle('on',i===n)});$('painel').style.display=n==='painel'?'block':'none'}
+  function sessaoCaiu(){TK=null;try{sessionStorage.removeItem('tuane_tk');sessionStorage.removeItem('tuane_eu')}catch(e){}tela('telaLogin');$('erroLogin').textContent=msg('sessao')}
 
-  document.addEventListener('click',function(e){var b=e.target.closest('.olho');if(!b)return;var i=$(b.dataset.alvo),ver=!i.classList.contains('ver');i.classList.toggle('ver',ver);
-    b.querySelector('.risco').style.display=ver?'block':'none';b.setAttribute('aria-label',ver?'Esconder senha':'Mostrar senha');b.title=ver?'Esconder senha':'Mostrar senha';i.focus()});
-  /* login (barreira discreta; a segurança de verdade vem quando o catálogo ficar num servidor) */
-  function entrar(){$('login').style.display='none';$('painel').style.display='block';D=carregar();desenhar()}
-  try{if(sessionStorage.getItem('tuane_ok')==='1')entrar()}catch(e){}
-  $('fLogin').onsubmit=function(e){e.preventDefault();
-    if($('senha').value.trim().toLowerCase()===senha().toLowerCase()){try{sessionStorage.setItem('tuane_ok','1')}catch(x){}entrar()}
-    else{$('erroLogin').textContent='Senha incorreta.';$('senha').select()}};
-  $('sair').onclick=function(){try{sessionStorage.removeItem('tuane_ok')}catch(e){}location.reload()};
+  /* olhinho nas senhas */
+  document.addEventListener('click',function(e){var b=e.target.closest('.olho');if(!b)return;var i=$(b.dataset.alvo),ver=i.type==='password';i.type=ver?'text':'password';b.querySelector('.risco').style.display=ver?'block':'none';i.focus()});
 
+  /* entrar */
+  $('fLogin').onsubmit=function(e){e.preventDefault();$('erroLogin').textContent='';$('btLogin').disabled=true;
+    chamar({acao:'entrar',senha:$('lgSenha').value}).then(function(j){TK=j.token;EU='loja';try{sessionStorage.setItem('tuane_tk',TK);sessionStorage.setItem('tuane_eu',EU)}catch(x){}$('lgSenha').value='';abrir()})
+    .catch(function(er){$('erroLogin').textContent=er.message==='sem_servidor'?'Painel ainda não configurado.':msg(er.message)}).then(function(){$('btLogin').disabled=false})};
+  $('irPrimeiro').onclick=function(){$('erroPrimeiro').textContent='';tela('telaPrimeiro')};$('voltarLogin').onclick=function(){tela('telaLogin')};
+  $('fPrimeiro').onsubmit=function(e){e.preventDefault();$('erroPrimeiro').textContent='';$('btPrimeiro').disabled=true;
+    chamar({acao:'primeiroAcesso',codigo:$('pmCodigo').value,senha:$('pmSenha').value}).then(function(){$('pmCodigo').value='';$('pmSenha').value='';tela('telaLogin');$('erroLogin').textContent='';aviso('Senha criada! Agora é só entrar.')})
+    .catch(function(er){$('erroPrimeiro').textContent=msg(er.message)}).then(function(){$('btPrimeiro').disabled=false})};
+  $('mandarCodigo').onclick=function(){chamar({acao:'esqueci'}).then(function(){aviso('Se o e-mail da loja estiver cadastrado, o código foi enviado.')}).catch(function(){aviso('Não foi possível agora.')})};
+  $('sair').onclick=function(){var t=TK;TK=null;try{sessionStorage.clear()}catch(e){}if(t)chamar({acao:'sair',token:t}).catch(function(){});location.reload()};
+
+  /* abrir o painel */
+  function abrir(){
+    chamar({acao:'carregar',token:TK}).then(function(j){
+      D=j.catalogo;D.publicos=D.publicos||[];D.categorias=D.categorias||[];D.loja=D.loja||{};D.loja.horarios=D.loja.horarios||[];EU=j.usuario;
+      tela('painel');desenhar();carregarAcessos();
+    }).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else{tela('telaLogin');$('erroLogin').textContent=er.message==='sem_servidor'?'Painel ainda não configurado.':msg(er.message)}})
+  }
+  function carregarAcessos(){chamar({acao:'acessos',token:TK}).then(function(j){$('acessos').innerHTML=j.acessos.length?j.acessos.map(function(a){return '<div class="acesso"><span>'+esc(a.quando)+' · '+'Acesso'+'</span><span>'+esc(a.o)+'</span></div>'}).join(''):'<p style="color:var(--ink2);font-size:.9rem">Nenhum acesso ainda.</p>'}).catch(function(){})}
+
+  /* salvar sozinho (um instante depois da última mudança) */
+  function estado(t,c){var e=$('estado');e.textContent=t;e.className=c||''}
+  function salvar(){estado('Salvando…','');clearTimeout(tempo);tempo=setTimeout(function(){
+    var c=JSON.parse(JSON.stringify(D));delete c.api;
+    chamar({acao:'salvar',token:TK,catalogo:c}).then(function(){estado('Salvo ✓ no site','ok')}).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else{estado('Erro ao salvar','err');aviso(msg(er.message))}})},500)}
+
+  /* telas do painel */
   function desenhar(){
     $('lista').innerHTML=D.produtos.map(function(p){
-      return '<div class="item'+(p.ativo===false?' off':'')+'"><img loading="lazy" decoding="async" src="'+esc(p.foto)+'" alt=""><div><b>'+esc(p.nome)+'</b><small>'+esc((p.publico?p.publico+' · ':'')+p.categoria)+' · '+moeda(p.preco)+(p.ativo===false?' · escondida':'')+(p.esgotado?' · ESGOTADO':'')+'</small></div>'+
+      return '<div class="item'+(p.ativo===false?' off':'')+'"><img src="'+esc(p.foto)+'" alt="" loading="lazy" decoding="async"><div><b>'+esc(p.nome)+'</b><small>'+esc((p.publico?p.publico+' · ':'')+p.categoria)+' · '+moeda(p.preco)+(p.ativo===false?' · escondida':'')+(p.esgotado?' · ESGOTADO':'')+'</small></div>'+
         '<div class="bt"><button class="btn v s" data-a="ed" data-id="'+esc(p.id)+'">Editar</button><button class="btn v s" data-a="esg" data-id="'+esc(p.id)+'">'+(p.esgotado?'Voltou ao estoque':'Esgotou')+'</button><button class="btn v s" data-a="vis" data-id="'+esc(p.id)+'">'+(p.ativo===false?'Mostrar':'Esconder')+'</button><button class="btn p s" data-a="del" data-id="'+esc(p.id)+'">Excluir</button></div></div>';
     }).join('')||'<p style="color:var(--ink2)">Nenhuma peça ainda. Clique em "+ Nova peça".</p>';
-    $('pubs').innerHTML=D.publicos.map(function(c){return '<span style="border:1px solid var(--linha);border-radius:999px;padding:6px 8px 6px 14px;font-size:.9rem">'+esc(c)+' <button data-pub="'+esc(c)+'" aria-label="Remover '+esc(c)+'" style="border:0;background:none;cursor:pointer;font-size:1rem;color:var(--ink2)">✕</button></span>'}).join('')||'<span style="color:var(--ink2);font-size:.9rem">Nenhum grupo ainda.</span>';
-    $('cats').innerHTML=D.categorias.map(function(c){return '<span style="border:1px solid var(--linha);border-radius:999px;padding:6px 8px 6px 14px;font-size:.9rem">'+esc(c)+' <button data-cat="'+esc(c)+'" aria-label="Remover '+esc(c)+'" style="border:0;background:none;cursor:pointer;font-size:1rem;color:var(--ink2)">✕</button></span>'}).join('');
-    $('lZap').value=D.loja.whatsapp;$('lNum').value=D.loja.numero||'';$('lEnt').value=D.loja.entregas;$('lEnd').value=D.loja.endereco;$('lNota').value=D.loja.horariosNota||'';desenharHoras();
+    $('pubs').innerHTML=D.publicos.map(function(c){return '<span class="chip">'+esc(c)+' <button data-pub="'+esc(c)+'" aria-label="Remover '+esc(c)+'">✕</button></span>'}).join('')||'<span style="color:var(--ink2);font-size:.9rem">Nenhum grupo ainda.</span>';
+    $('cats').innerHTML=D.categorias.map(function(c){return '<span class="chip">'+esc(c)+' <button data-cat="'+esc(c)+'" aria-label="Remover '+esc(c)+'">✕</button></span>'}).join('');
+    var L=D.loja;$('lNum').value=L.numero||'';$('lEnt').value=L.entregas||'';$('lEnd').value=L.endereco||'';$('lNota').value=L.horariosNota||'';desenharHoras();
   }
-
   $('lista').onclick=function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.id,p=D.produtos.filter(function(x){return x.id===id})[0];if(!p)return;
-    if(b.dataset.a==='ed')abrir(p);
-    if(b.dataset.a==='esg'){p.esgotado=!p.esgotado;salvar();desenhar();aviso(p.esgotado?'Marcada como esgotada':'Voltou ao estoque');return}
+    if(b.dataset.a==='ed')abrirForm(p);
+    if(b.dataset.a==='esg'){p.esgotado=!p.esgotado;salvar();desenhar();aviso(p.esgotado?'Marcada como esgotada':'Voltou ao estoque')}
     if(b.dataset.a==='vis'){p.ativo=p.ativo===false;salvar();desenhar();aviso(p.ativo?'Peça visível no site':'Peça escondida do site')}
     if(b.dataset.a==='del'&&confirm('Excluir "'+p.nome+'"? Isso não dá para desfazer.')){D.produtos=D.produtos.filter(function(x){return x.id!==id});salvar();desenhar();aviso('Peça excluída')}};
-
-  $('cats').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.cat;
-    if(D.produtos.some(function(p){return p.categoria===c})){aviso('Há peças nesta categoria. Mude as peças primeiro.');return}
-    D.categorias=D.categorias.filter(function(x){return x!==c});salvar();desenhar()};
-  $('pubs').onclick=function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.pub;
-    if(D.produtos.some(function(p){return p.publico===c})){aviso('Há peças neste grupo. Mude as peças primeiro.');return}
-    D.publicos=D.publicos.filter(function(x){return x!==c});salvar();desenhar()};
-  $('addPub').onclick=function(){var v=$('novoPub').value.trim();if(!v)return;if(D.publicos.indexOf(v)<0)D.publicos.push(v);$('novoPub').value='';salvar();desenhar()};
+  function remover(lista,v,campo,aviso1){if(D.produtos.some(function(p){return p[campo]===v})){aviso(aviso1);return false}D[lista]=D[lista].filter(function(x){return x!==v});salvar();desenhar();return true}
+  $('cats').onclick=function(e){var b=e.target.closest('button');if(b)remover('categorias',b.dataset.cat,'categoria','Há peças neste tipo. Mude as peças primeiro.')};
+  $('pubs').onclick=function(e){var b=e.target.closest('button');if(b)remover('publicos',b.dataset.pub,'publico','Há peças neste grupo. Mude as peças primeiro.')};
   $('addCat').onclick=function(){var v=$('novaCat').value.trim();if(!v)return;if(D.categorias.indexOf(v)<0)D.categorias.push(v);$('novaCat').value='';salvar();desenhar()};
-
-  ['lZap','lNum','lEnt','lEnd','lNota'].forEach(function(i){$(i).onchange=function(){D.loja.whatsapp=$('lZap').value.trim();D.loja.numero=$('lNum').value.replace(/\D/g,'');D.loja.entregas=$('lEnt').value.trim();D.loja.endereco=$('lEnd').value.trim();D.loja.horariosNota=$('lNota').value.trim();salvar();aviso('Dados salvos')}});
+  $('addPub').onclick=function(){var v=$('novoPub').value.trim();if(!v)return;if(D.publicos.indexOf(v)<0)D.publicos.push(v);$('novoPub').value='';salvar();desenhar()};
+  ['lNum','lEnt','lEnd','lNota'].forEach(function(i){$(i).onchange=function(){var L=D.loja;L.numero=$('lNum').value.replace(/\D/g,'');if(L.numero)L.whatsapp='https://wa.me/'+(L.numero.indexOf('55')===0?L.numero:'55'+L.numero);L.entregas=$('lEnt').value.trim();L.endereco=$('lEnd').value.trim();L.horariosNota=$('lNota').value.trim();salvar();aviso('Dados salvos')}});
   function desenharHoras(){
-    $('horas').innerHTML=D.loja.horarios.map(function(h,i){return '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px"><input data-i="'+i+'" data-k="dia" value="'+esc(h.dia)+'" aria-label="Dia" placeholder="Dia (ex.: Segunda-feira)"><input data-i="'+i+'" data-k="hora" value="'+esc(h.hora)+'" aria-label="Horário" placeholder="Ex.: 8h às 14h"><button class="btn p s" data-rm="'+i+'" type="button" aria-label="Remover dia">✕</button></div>'}).join('')||'<p style="color:var(--ink2);font-size:.9rem">Nenhum dia cadastrado.</p>';
-  }
+    $('horas').innerHTML=D.loja.horarios.map(function(h,i){return '<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px"><input data-i="'+i+'" data-k="dia" value="'+esc(h.dia)+'" aria-label="Dia" placeholder="Dia (ex.: Segunda-feira)"><input data-i="'+i+'" data-k="hora" value="'+esc(h.hora)+'" aria-label="Horário" placeholder="Ex.: 8h às 14h"><button class="btn p s" data-rm="'+i+'" type="button" aria-label="Remover dia">✕</button></div>'}).join('')||'<p style="color:var(--ink2);font-size:.9rem">Nenhum dia cadastrado.</p>'}
   $('horas').onchange=function(e){var t=e.target;if(t.dataset.i==null)return;D.loja.horarios[+t.dataset.i][t.dataset.k]=t.value.trim();salvar();aviso('Horários salvos')};
   $('horas').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;D.loja.horarios.splice(+b.dataset.rm,1);salvar();desenharHoras()};
-  $('addHora').onclick=function(){D.loja.horarios.push({dia:'',hora:''});salvar();desenharHoras();var l=$('horas').querySelectorAll('input');if(l.length)l[l.length-2].focus()};
+  $('addHora').onclick=function(){D.loja.horarios.push({dia:'',hora:''});desenharHoras();var l=$('horas').querySelectorAll('input');if(l.length)l[l.length-2].focus()};
 
-  /* peça: abrir / salvar */
-  function abrir(p){
-    editId=p?p.id:null;foto=p?p.foto:null;
-    $('fTit').textContent=p?'Editar peça':'Nova peça';
-    $('fNome').value=p?p.nome:'';$('fPreco').value=(p&&p.preco!=null)?String(p.preco).replace('.',','):'';
+  /* peça */
+  function abrirForm(p){
+    editId=p?p.id:null;foto=p?p.foto:null;fotoNova=null;
+    $('fTit').textContent=p?'Editar peça':'Nova peça';$('fNome').value=p?p.nome:'';$('fPreco').value=(p&&p.preco!=null)?String(p.preco).replace('.',','):'';
     $('fCat').innerHTML=D.categorias.map(function(c){return '<option'+(p&&p.categoria===c?' selected':'')+'>'+esc(c)+'</option>'}).join('');
     $('fPub').innerHTML='<option value="">— nenhum —</option>'+D.publicos.map(function(c){return '<option'+(p&&p.publico===c?' selected':'')+'>'+esc(c)+'</option>'}).join('');
     $('fTams').value=p?(p.tamanhos||[]).join(', '):'';$('fAtivo').checked=p?p.ativo!==false:true;$('fEsg').checked=p?!!p.esgotado:false;$('fNovo').checked=p?!!p.novo:true;
-    $('fFoto').value='';$('prev').hidden=!foto;if(foto)$('prev').src=foto;
-    $('fundo').classList.add('on');$('fNome').focus();
+    $('fFoto').value='';$('prev').hidden=!foto;if(foto)$('prev').src=foto;$('fundo').classList.add('on');$('fNome').focus();
   }
-  $('novo').onclick=function(){abrir(null)};
-  $('fCancel').onclick=function(){$('fundo').classList.remove('on')};
+  $('novo').onclick=function(){abrirForm(null)};$('fCancel').onclick=function(){$('fundo').classList.remove('on')};
   $('fFoto').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){var im=new Image();im.onload=function(){var m=900,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
-      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-      foto=c.toDataURL('image/webp',.8);if(foto.indexOf('data:image/webp')!==0)foto=c.toDataURL('image/jpeg',.82);$('prev').src=foto;$('prev').hidden=false};im.src=r.result};r.readAsDataURL(f)};
+    r.onload=function(){var im=new Image();im.onload=function(){var m=900,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      var d=c.toDataURL('image/webp',.8);if(d.indexOf('data:image/webp')!==0)d=c.toDataURL('image/jpeg',.82);fotoNova=d;$('prev').src=d;$('prev').hidden=false};im.onerror=function(){aviso('Não consegui abrir essa foto.')};im.src=r.result};r.readAsDataURL(f)};
   $('fSalvar').onclick=function(){
     var nome=$('fNome').value.trim();if(!nome){aviso('Escreva o nome da peça');return}
-    if(!foto){aviso('Escolha uma foto');return}
+    if(!foto&&!fotoNova){aviso('Escolha uma foto');return}
     var pv=$('fPreco').value.trim().replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.');var preco=pv===''?null:parseFloat(pv);
     if(pv!==''&&(isNaN(preco)||preco<0)){aviso('Preço inválido');return}
-    var o={id:editId||('p'+Date.now()),nome:nome,preco:preco,categoria:$('fCat').value,publico:$('fPub').value,tamanhos:$('fTams').value.split(',').map(function(t){return t.trim()}).filter(Boolean),foto:foto,ativo:$('fAtivo').checked,esgotado:$('fEsg').checked,novo:$('fNovo').checked};
-    if(editId)D.produtos=D.produtos.map(function(x){return x.id===editId?o:x});else D.produtos.unshift(o);
-    if(salvar()){$('fundo').classList.remove('on');desenhar();aviso('Peça salva')}};
+    var bt=$('fSalvar');bt.disabled=true;bt.textContent='Salvando…';
+    var enviar=fotoNova?chamar({acao:'foto',token:TK,dados:fotoNova}).then(function(j){return j.url}):Promise.resolve(foto);
+    enviar.then(function(url){
+      var o={id:editId||('p'+Date.now()),nome:nome,preco:preco,categoria:$('fCat').value,publico:$('fPub').value,tamanhos:$('fTams').value.split(',').map(function(t){return t.trim()}).filter(Boolean),foto:url,ativo:$('fAtivo').checked,esgotado:$('fEsg').checked,novo:$('fNovo').checked};
+      if(editId)D.produtos=D.produtos.map(function(x){return x.id===editId?o:x});else D.produtos.unshift(o);
+      salvar();$('fundo').classList.remove('on');desenhar();aviso('Peça salva');
+    }).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else aviso(msg(er.message))}).then(function(){bt.disabled=false;bt.textContent='Salvar'})};
 
-  /* publicar: baixa o catalogo.js novo */
-  $('publicar').onclick=function(){
-    var txt='/* DADOS DO CATÁLOGO DA TUANE (gerado em '+new Date().toLocaleString('pt-BR')+') */\nwindow.CATALOGO = '+JSON.stringify(D,null,2)+';\n';
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='catalogo.js';document.body.appendChild(a);a.click();a.remove();
-    aviso('Arquivo catalogo.js baixado. Envie para o Daniel.')};
-
-  $('trocaSenha').onclick=function(){var v=$('novaSenha').value;if(v.length<6){aviso('A senha precisa de 6 ou mais caracteres');return}try{localStorage.setItem(KS,v);$('novaSenha').value='';aviso('Senha trocada neste aparelho')}catch(e){aviso('Não foi possível salvar')}};
-  $('reset').onclick=function(){if(confirm('Voltar ao catálogo original? Suas mudanças neste aparelho serão apagadas.')){try{localStorage.removeItem(K)}catch(e){}D=carregar();desenhar();aviso('Catálogo restaurado')}};
+  /* conta */
+  $('trocaSenha').onclick=function(){chamar({acao:'trocarSenha',token:TK,atual:$('sAtual').value,nova:$('sNova').value}).then(function(){$('sAtual').value='';$('sNova').value='';aviso('Senha trocada!')}).catch(function(er){aviso(msg(er.message))})};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fundo').classList.remove('on')});
+
+  if(TK)abrir();else tela('telaLogin');
+  /* o link muda conforme o estado: sem senha ainda = "Primeiro acesso"; com senha = só "Esqueci a senha" */
+  if(API&&!TK)fetch(API+'?acao=estado').then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('irPrimeiro').textContent=j.configurado?'Esqueci a senha':'Primeiro acesso';$('mandarCodigo').style.display=j.configurado?'':'none'}}).catch(function(){});
 })();
 </script>
 </body>

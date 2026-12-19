@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tuane | Sofisticação moderna</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B1B'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%23FDF4F1' font-family='Georgia,serif'%3ET%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Tuane | Sofisticação moderna">
+<meta property="og:description" content="Catálogo da Tuane, loja de roupas em Caruaru. Atacado e varejo. Monte seu pedido e envie pelo WhatsApp.">
+<!-- Quando o domínio estiver pronto, acrescentar: og:url, og:image (endereço completo da logo) e <link rel="canonical"> -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Catálogo da Tuane, loja de roupas em Caruaru. Atacado e varejo.">
 <meta name="theme-color" content="#FDF4F1">
@@ -415,10 +421,28 @@ html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
 })();
 </script>
 <script>
+/* ===== catálogo ao vivo: lê do servidor da loja; usa cópia guardada para abrir rápido e o catalogo.js se o servidor falhar ===== */
 (function(){
+  var A=(window.CATALOGO||{}).api||'',C=null,iniciou=false;
+  function ir(){if(iniciou)return;iniciou=true;if(C)window.__REMOTO=C;window.__iniciar()}
+  if(!A){ir();return}
+  try{C=JSON.parse(localStorage.getItem('tuane_remoto')||'null');if(!C||!C.produtos)C=null}catch(e){C=null}
+  var tempo=setTimeout(ir,C?0:2500);
+  fetch(A+'?acao=catalogo').then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.produtos)return;
+    var antes=JSON.stringify(C),agora=JSON.stringify(j);
+    try{localStorage.setItem('tuane_remoto',agora)}catch(e){}
+    if(!iniciou){C=j;clearTimeout(tempo);ir()}
+    else if(antes!==agora){try{if(!sessionStorage.getItem('tuane_rec')){sessionStorage.setItem('tuane_rec','1');location.reload()}}catch(e){}}
+  }).catch(function(){ir()});
+})();
+</script>
+<script>
+window.__iniciar=function(){
   var K='tuane_catalogo_v1';
   function carregar(){
-    try{var s=localStorage.getItem(K);if(s){var o=JSON.parse(s);if(o&&o.produtos)return o}}catch(e){}
+    if(window.__REMOTO)return JSON.parse(JSON.stringify(window.__REMOTO));
+    if(!(window.CATALOGO||{}).api){try{var s=localStorage.getItem(K);if(s){var o=JSON.parse(s);if(o&&o.produtos)return o}}catch(e){}}
     return JSON.parse(JSON.stringify(window.CATALOGO));
   }
   var D=carregar(), L=D.loja, $=function(i){return document.getElementById(i)};
@@ -675,7 +699,7 @@ html.leve .anel .it{box-shadow:0 14px 24px -14px rgba(60,30,20,.55)}
   filtros();grade();
   /* garantia: se o navegador não avisar a rolagem, mostra tudo depois de um tempo */
   setTimeout(function(){[].forEach.call(document.querySelectorAll('.card'),function(c){c.classList.add('vis')});[].forEach.call(document.querySelectorAll('[data-r]'),function(c){c.classList.add('in')});[].forEach.call(document.querySelectorAll('img[data-src]'),function(i){if(!i.getAttribute('src'))i.src=i.dataset.src})},6000);
-})();
+};
 </script>
 <script>
 (function(){
